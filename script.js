@@ -1,7 +1,7 @@
+
 // ==========================================
 // THE ALIF ARCHIVE — INTERACTIONS
 // ==========================================
-
 
 
 // 1. INTRO TYPING EFFECT
@@ -23,7 +23,9 @@ function typeIntro() {
 
         setTimeout(typeIntro, 65);
     } else {
-        enterButton.classList.add("visible");
+        if (enterButton) {
+            enterButton.classList.add("visible");
+        }
     }
 }
 
@@ -33,17 +35,14 @@ if (introText) {
 
 if (enterButton) {
     enterButton.addEventListener("click", () => {
-        // Show the main website immediately
         mainWebsite.classList.remove("hidden");
         introScreen.style.display = "none";
 
-        // Always start at the HERO section
         window.scrollTo({
             top: 0,
             behavior: "instant"
         });
 
-        // Activate reveal animations
         document.querySelectorAll(".reveal-on-scroll").forEach((item) => {
             item.classList.add("visible");
         });
@@ -106,20 +105,20 @@ const trackButtons = document.querySelectorAll(".track");
 
 const tracks = [
     {
-        name: "Linkin Park",
-        src: "assets/somewhere i belong.mp3"
+        name: "LINKIN PARK",
+        src: "somewhere i belong.mp3"
     },
     {
         name: "THE OLDIES CORNER",
-        src: "assets/cant take my eyes off you.mp3"
+        src: "cant take my eyes off you.mp3"
     },
     {
         name: "TOM'S JAZZ LOUNGE",
-        src: "assets/Tom_s_Jazz_Lounge.mp3"
+        src: "Tom_s_Jazz_Lounge.mp3"
     }
 ];
 
-let currentTrack = 0;
+let currentTrack = 2;
 
 function loadTrack(index) {
     if (!musicPlayer) return;
@@ -147,22 +146,25 @@ function loadTrack(index) {
 
 if (playMusic && musicPlayer) {
     playMusic.addEventListener("click", async () => {
-        if (!musicPlayer.src || musicPlayer.paused) {
+        if (musicPlayer.paused) {
             try {
                 await musicPlayer.play();
-                playMusic.textContent = "PAUSE MUSIC";
+
+                playMusic.textContent = "Ⅱ PAUSE MUSIC";
 
                 if (musicStatus) {
                     musicStatus.textContent = `NOW PLAYING: ${tracks[currentTrack].name}`;
                 }
+
             } catch (error) {
                 if (musicStatus) {
-                    musicStatus.textContent = "ADD YOUR MUSIC FILE TO THE ASSETS FOLDER FIRST.";
+                    musicStatus.textContent = "MUSIC FILE NOT FOUND — CHECK YOUR FILE NAMES.";
                 }
             }
+
         } else {
             musicPlayer.pause();
-            playMusic.textContent = "PLAY MUSIC";
+            playMusic.textContent = "▶ PLAY";
 
             if (musicStatus) {
                 musicStatus.textContent = "MUSIC PAUSED";
@@ -180,7 +182,7 @@ trackButtons.forEach((button) => {
 
             if (musicPlayer) {
                 musicPlayer.pause();
-                playMusic.textContent = "PLAY MUSIC";
+                playMusic.textContent = "▶ PLAY";
             }
         }
     });
@@ -188,13 +190,16 @@ trackButtons.forEach((button) => {
 
 if (musicPlayer) {
     musicPlayer.addEventListener("ended", () => {
-        playMusic.textContent = "PLAY MUSIC";
-        musicStatus.textContent = "TRACK FINISHED";
+        playMusic.textContent = "▶ PLAY";
+
+        if (musicStatus) {
+            musicStatus.textContent = "TRACK FINISHED";
+        }
     });
 
     musicPlayer.addEventListener("error", () => {
         if (musicStatus) {
-            musicStatus.textContent = "MUSIC FILE NOT FOUND — ADD IT TO ASSETS.";
+            musicStatus.textContent = "MUSIC FILE NOT FOUND — CHECK YOUR FILE NAMES.";
         }
     });
 }
@@ -228,6 +233,7 @@ function extinguishCandle() {
 
     if (birthdayReveal) {
         birthdayReveal.classList.remove("hidden");
+
         birthdayReveal.scrollIntoView({
             behavior: "smooth",
             block: "center"
@@ -334,6 +340,7 @@ function createConfetti() {
 
         confetti.classList.add("confetti");
         confetti.style.left = Math.random() * 100 + "vw";
+
         confetti.style.backgroundColor =
             colors[Math.floor(Math.random() * colors.length)];
 
@@ -356,6 +363,8 @@ const letterContent = document.getElementById("letterContent");
 
 if (openLetter) {
     openLetter.addEventListener("click", () => {
+        if (openLetter.disabled) return;
+
         if (envelope) {
             envelope.classList.toggle("opened");
         }
@@ -389,12 +398,9 @@ if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
 
-console.log("THE ALIF ARCHIVE is ready.");
-
-
 
 // ==========================================
-// PERSONAL LETTER — SOUNDTRACK
+// 10. PERSONAL LETTER — SOUNDTRACK
 // ==========================================
 
 const letterMusic = document.getElementById("letterMusic");
@@ -415,7 +421,10 @@ if (letterMusic && playLetterMusic && openLetterButton) {
                 await letterMusic.play();
 
                 playLetterMusic.textContent = "Ⅱ PAUSE MUSIC";
-                letterMusicStatus.textContent = "NOW PLAYING — SEMPURNA";
+
+                if (letterMusicStatus) {
+                    letterMusicStatus.textContent = "NOW PLAYING — SEMPURNA";
+                }
 
                 openLetterButton.disabled = false;
 
@@ -425,14 +434,23 @@ if (letterMusic && playLetterMusic && openLetterButton) {
                 }
 
             } catch (error) {
-                letterMusicStatus.textContent =
-                    "COULDN'T PLAY — PLEASE TRY AGAIN.";
+                if (letterMusicStatus) {
+                    letterMusicStatus.textContent =
+                        "COULDN'T PLAY — PLEASE TRY AGAIN.";
+                }
             }
 
         } else {
             letterMusic.pause();
+
             playLetterMusic.textContent = "▶ RESUME MUSIC";
-            letterMusicStatus.textContent = "MUSIC PAUSED";
+
+            if (letterMusicStatus) {
+                letterMusicStatus.textContent = "MUSIC PAUSED";
+            }
         }
     });
 }
+
+
+console.log("THE ALIF ARCHIVE is ready.");
